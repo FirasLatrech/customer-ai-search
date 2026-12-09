@@ -1,0 +1,2 @@
+date,company,key,website,contact_name,contact_role,channel,status,fit,score,deal_value,next_step,next_date,notes,outreach_dir,source
+2026-12-09,Bluefin Cargo SARL,example.com,https://bluefincargo.example.com,Amel Trabelsi,Operations Director,email,drafted,high,93,18000,Send email then connect on LinkedIn,2026-12-10,fictional example row - values in TND - not a real company,examples/demo,find

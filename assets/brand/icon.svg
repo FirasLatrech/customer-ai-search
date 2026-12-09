@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Customer AI Search icon">
+  <rect width="256" height="256" rx="56" fill="#14213D"/>
+  <g fill="none" stroke="#F7F5F0" stroke-width="16" stroke-linecap="round" transform="translate(-6 4)">
+    <path d="M60 52 A148 148 0 0 1 208 200"/>
+    <path d="M60 96 A104 104 0 0 1 164 200"/>
+  </g>
+  <circle cx="92" cy="164" r="20" fill="#F4A300"/>
+</svg>

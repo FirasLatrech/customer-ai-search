@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 250 740 250" width="740" height="250" role="img" aria-label="Customer AI Search">
+  <g fill="none" stroke="#14213D" stroke-width="9" stroke-linecap="round">
+    <path d="M330 287 A183 183 0 0 1 513 470"/>
+    <path d="M330 332 A138 138 0 0 1 468 470"/>
+  </g>
+  <circle cx="392" cy="408" r="17" fill="#F4A300"/>
+  <g fill="#14213D" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="500" font-size="96">
+    <text x="566" y="364">Customer</text>
+    <text x="566" y="465">AI Search</text>
+  </g>
+</svg>

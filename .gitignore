@@ -1,0 +1,57 @@
+# Inspiration repo (reference only, not part of this project)
+_inspiration/
+
+# Dependencies
+node_modules/
+bun.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Claude Code user-specific files
+.claude/projects/
+.claude/settings.local.json
+
+# Lead state and backups (personal business data)
+prospects/seen_leads.json
+prospects/seen_leads.json.bak-*
+
+# Pipeline tracker (created on first write)
+pipeline.csv
+
+# Company research cache
+company_research/*.md
+
+# Drafted outreach: ignore everything except the placeholder
+outreach/**
+!outreach/.gitkeep
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# documents/: personal files are ignored, only README and folder structure are tracked
+documents/**
+!documents/README.md
+!documents/**/
+!documents/**/.gitkeep
+
+# Agent skills: track the source, ignore only deps and logs
+.agents/**/node_modules
+.agents/**/*.log
