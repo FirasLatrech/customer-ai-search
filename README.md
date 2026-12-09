@@ -15,7 +15,7 @@ A Claude Code workspace that finds, qualifies and drafts outreach to B2B custome
 
 Fork it, run `/setup` once, and you have a prospecting assistant that knows your offer, your proof and your ideal customer. No SaaS account and no per-seat price. Your pipeline and drafts are plain local files; the only outside services are Claude itself and the web pages it reads.
 
-Structure inspired by [ai-job-search (MIT)](https://github.com/ai-job-search-dev/ai-job-search).
+Structure adapted from [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen (MIT): same drafter-reviewer idea, pointed at customers instead of jobs. Not affiliated with Anthropic.
 
 ## Requirements
 
