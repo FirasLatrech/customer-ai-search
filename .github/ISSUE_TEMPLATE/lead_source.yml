@@ -1,0 +1,32 @@
+name: Lead source
+description: Propose a directory, marketplace or API as a lead source for /find.
+labels: ["lead-source"]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site or API
+      placeholder: https://example-directory.com
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Countries and industries it covers
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Access
+      description: Public pages, official API or export? What do robots.txt and the terms say?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: It lists companies, not personal email addresses.
+          required: true
+        - label: I'm willing to build it with /add-source.

@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in a command, skill or tool does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove any real prospect names, emails or pricing before you paste output.
+  - type: input
+    id: command
+    attributes:
+      label: Command or tool
+      placeholder: /rank, tools/pipeline.py add, ...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Python 3.12, Claude Code 2.x
+    validations:
+      required: true

@@ -1,8 +1,19 @@
 <p align="center"><img src="assets/brand/logo.svg" alt="Customer AI Search" width="520"></p>
 
+<p align="center">
+  <a href="https://github.com/FirasLatrech/customer-ai-search/actions/workflows/ci.yml"><img src="https://github.com/FirasLatrech/customer-ai-search/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14213D" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/built%20for-Claude%20Code-F4A300" alt="Built for Claude Code">
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-2A7F7A" alt="PRs welcome"></a>
+</p>
+
+<p align="center"><b>Find the right B2B customers, research them and draft the first message. On your machine. You press send.</b></p>
+
 # Customer AI Search
 
 A Claude Code workspace that finds, qualifies and drafts outreach to B2B customers for your own offer. You describe what you sell and who buys it. Claude finds companies, scores them against your ideal customer profile (ICP), researches the good ones and writes the cold email, LinkedIn note and follow-ups. You review and send. Nothing is ever sent for you.
+
+Fork it, run `/setup` once, and you have a prospecting assistant that knows your offer, your proof and your ideal customer. No SaaS account and no per-seat price. Your pipeline and drafts are plain local files; the only outside services are Claude itself and the web pages it reads.
 
 Structure inspired by [ai-job-search (MIT)](https://github.com/ai-job-search-dev/ai-job-search).
 
@@ -83,6 +94,12 @@ Outreach follows `.claude/skills/customer-outreach-assistant/11-compliance.md`: 
 - `/expand` to mine your site and LinkedIn for more proof points
 - Sequence scheduler reminders
 - Multi-language templates (French, Arabic)
+
+## Contributing
+
+Lead sources for new countries, search queries in other languages, objection handling and CRM exports are the most useful contributions. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick a [`good first issue`](https://github.com/FirasLatrech/customer-ai-search/labels/good%20first%20issue), or share what worked for you in [Discussions](https://github.com/FirasLatrech/customer-ai-search/discussions).
+
+If it saves you time, a star helps other sellers find it.
 
 ## License
 
