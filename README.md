@@ -81,6 +81,10 @@ date,company,key,website,contact_name,contact_role,channel,status,fit,score,deal
 
 All of these are gitignored. Only the folder skeleton is tracked.
 
+## HubSpot export
+
+Export company and deal rows to a local CSV with `tools/export_hubspot.py`. Supply your HubSpot pipeline and a JSON map from local statuses to its deal stages. `--open` limits the export to open rows. Opted-out companies are always excluded, and nothing is uploaded. See the [export setup and import steps](tools/README.md#hubspot-export).
+
 ## Privacy and compliance
 
 Your offer, pricing, pipeline and drafts stay on your machine. Fetched web pages are treated as untrusted data (see `SECURITY.md`).
@@ -90,7 +94,7 @@ Outreach follows `.claude/skills/customer-outreach-assistant/11-compliance.md`: 
 ## Roadmap
 
 - Gmail reply sync (`/gmail-sync`) to detect replies and opt-outs
-- Notion or HubSpot export
+- Notion export
 - `/expand` to mine your site and LinkedIn for more proof points
 - Sequence scheduler reminders
 - Multi-language templates (French, Arabic)

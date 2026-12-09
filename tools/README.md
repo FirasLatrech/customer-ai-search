@@ -23,3 +23,32 @@ Python 3.9+, standard library only. Every path resolves from the repo root; set 
 **html_report.py** writes the self-contained offline dashboard (inline CSS and SVG), with leads found per week, reply rate and win rate. `~` in `--out` is expanded. It prints the path, then a summary line like `open 4 | contacted 10 | reply rate 30% | won 1`. `python3 tools/html_report.py [--out reports/pipeline.html] [--today YYYY-MM-DD]`
 
 **lint_skills.py** checks frontmatter of `.claude/skills/*/SKILL.md`, `.claude/commands/*.md`, `.claude/agents/*.md`, that backtick-quoted `tools/`, `.claude/` and `tests/` paths exist, and flags leftover job-search wording. Exit 1 on errors. `python3 tools/lint_skills.py`
+
+## HubSpot export
+
+**export_hubspot.py** reads the pipeline through `lead_key.read_pipeline()` and writes a local UTF-8 CSV for a single-file Companies and Deals import. It makes no API calls and never changes the pipeline. The output contains company name, company domain, deal name, pipeline, deal stage and amount. Contact details and notes are left out.
+
+Create a JSON stage map, for example `reports/hubspot-stages.json`:
+
+```json
+{
+  "drafted": "Appointment scheduled",
+  "contacted": "Qualified to buy"
+}
+```
+
+Use stage labels or internal values from your own HubSpot account, and add a mapping for every status you want to export. The pipeline and stages must already exist, and the stages must belong to that pipeline. The tool checks that each selected status has a mapping, but does not connect to HubSpot to validate your account settings.
+
+```bash
+python3 tools/export_hubspot.py --pipeline "Sales Pipeline" --stage-map reports/hubspot-stages.json --open
+```
+
+The default output is `reports/hubspot.csv`; change it with `--out FILE`. Relative paths, including the stage map, resolve under `CAS_ROOT` or the workspace root. `~` is expanded. Exit 0 means the CSV was written; exit 1 means invalid data or an I/O error; exit 2 means invalid CLI usage. The tool prints only the path and row counts.
+
+- Opt-outs are always excluded, together with every row matching their lead key or company name slug. There is no override flag.
+- `--open` also excludes `won`, `lost` and `no_response`. Without it, those rows need stage mappings too.
+- Amounts must be plain nonnegative decimals such as `1200.50`, or blank. Currency symbols, ranges and estimates such as `€5k` must be resolved first. An invalid amount or missing mapping leaves any previous export untouched.
+- Deal names include the source date and pipeline row number, so separate opportunities for the same company stay separate. Filtering with `--open` keeps the original row numbers.
+- Companies without a usable website are exported by name. No domain is guessed from a shared host or an IP address.
+
+Review the CSV, then choose Companies and Deals in HubSpot's import tool. Map `Company name` to the company's **Name**, `Company domain name` to its matching company property, and the remaining columns to deal properties. Use company domain as the company identifier where available. Name-only companies require extra care to avoid duplicates. This export has no HubSpot Record IDs, so repeating a deal import can create duplicates; it is not an update or sync tool. See [HubSpot's import format and property requirements](https://knowledge.hubspot.com/import-and-export/set-up-your-import-file).
