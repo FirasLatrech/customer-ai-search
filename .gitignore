@@ -52,3 +52,6 @@ documents/**
 # Agent skills: track the source, ignore only deps and logs
 .agents/**/node_modules
 .agents/**/*.log
+
+# Private launch and marketing notes
+launch/
