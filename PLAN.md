@@ -1,7 +1,7 @@
 # Customer AI Search: build plan
 
 A Claude Code workspace that finds, qualifies and contacts B2B customers for the user's own offer.
-It ports the structure of `ai-job-search` (MIT, cloned in `_inspiration/ai-job-search/`) from
+It ports the structure of `ai-job-search` (MIT, https://github.com/ai-job-search-dev/ai-job-search) from
 "candidate looking for a job" to "seller looking for customers".
 
 ## 1. Concept mapping
