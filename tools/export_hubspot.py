@@ -18,7 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from lead_key import FINAL_STATUSES, domain_of, force_utf8_output, is_dnc, pipeline_path, read_pipeline, root, slugify
+from lead_key import domain_of, exportable_pipeline_rows, force_utf8_output, pipeline_path, read_pipeline, root
 
 COLUMNS = ["Company name", "Company domain name", "Deal name", "Pipeline", "Deal stage", "Amount"]
 
@@ -39,21 +39,10 @@ def load_stage_map(path: Path) -> dict:
 
 
 def export_rows(rows: list, pipeline: str, stages: dict, open_only: bool = False) -> tuple[list, int]:
-    blocked = [row for row in rows if row.get("status") == "do_not_contact"]
-    dnc = (
-        {row["key"] for row in blocked if row.get("key")},
-        {slugify(row.get("company", "")) for row in blocked} - {""},
-    )
+    selected, skipped = exportable_pipeline_rows(rows, open_only)
     exported = []
-    skipped = 0
-    for number, row in enumerate(rows, 1):
+    for number, row in selected:
         status = row.get("status", "")
-        if status == "do_not_contact" or is_dnc(row.get("key", ""), row.get("company", ""), dnc):
-            skipped += 1
-            continue
-        if open_only and status in FINAL_STATUSES:
-            skipped += 1
-            continue
         if status not in stages:
             raise ValueError(f"pipeline row {number} has no stage mapping for status {status!r}")
         domain = domain_of(row.get("website", ""))

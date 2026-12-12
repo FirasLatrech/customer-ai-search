@@ -52,3 +52,34 @@ The default output is `reports/hubspot.csv`; change it with `--out FILE`. Relati
 - Companies without a usable website are exported by name. No domain is guessed from a shared host or an IP address.
 
 Review the CSV, then choose Companies and Deals in HubSpot's import tool. Map `Company name` to the company's **Name**, `Company domain name` to its matching company property, and the remaining columns to deal properties. Use company domain as the company identifier where available. Name-only companies require extra care to avoid duplicates. This export has no HubSpot Record IDs, so repeating a deal import can create duplicates; it is not an update or sync tool. See [HubSpot's import format and property requirements](https://knowledge.hubspot.com/import-and-export/set-up-your-import-file).
+
+## Notion export
+
+**export_notion.py** reads the pipeline through `lead_key.read_pipeline()` and writes a local UTF-8 CSV. It makes no API calls and leaves the source pipeline unchanged.
+
+```bash
+python3 tools/export_notion.py
+python3 tools/export_notion.py --open --out reports/open-pipeline.csv
+```
+
+The default output is `reports/notion.csv`. Relative output paths resolve under `CAS_ROOT` or the workspace root; `~` is expanded. Exit 0 means the CSV was written, 1 means a data or I/O error, and 2 means invalid CLI usage. Only the output path and row counts are printed.
+
+- Both exporters share the company-wide opt-out filter. A `do_not_contact` row excludes every matching lead key or company name slug, including historical rows. No flag overrides this.
+- `--open` also excludes `won`, `lost` and `no_response`.
+- `Name` is the first column and contains the company name, falling back to the website domain when needed. Rows without either are rejected.
+- `Date` and `Next date` convert valid `YYYY-MM-DD` values to Notion's `MM/DD/YYYY` import format. Blank dates stay blank. Invalid selected dates leave any previous export untouched.
+- Deal values stay as written, including estimates such as `€5k`; the exporter does not guess a currency or amount. Contact details, private notes and outreach folder paths are omitted.
+
+Review the file before uploading it. In Notion, choose **Settings**, **Import**, **CSV**, then select the file and map the columns:
+
+| CSV column | Notion property type |
+|---|---|
+| Name | Title |
+| Lead key, Fit, Next step, Source | Text |
+| Website | URL |
+| Status | Select or Text |
+| Score | Number, or Text if your scores use labels |
+| Deal value | Text, so estimates and currency text are preserved |
+| Date, Next date | Date |
+
+If values contain commas, map them to Text rather than Select. CSV imports add rows; they do not update existing rows. Repeated imports can create duplicates even when `Lead key` matches. No relations, formulas or rollups are created. See [Notion's CSV import instructions](https://www.notion.com/help/import-data-into-notion#csv).
