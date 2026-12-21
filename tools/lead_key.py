@@ -201,6 +201,28 @@ def is_dnc(key: str, company: str, dnc: tuple) -> bool:
     return key in keys or slugify(company) in slugs
 
 
+def exportable_pipeline_rows(rows: list, open_only: bool = False) -> tuple[list, int]:
+    """Return (numbered rows, skipped count), enforcing company-wide opt-outs.
+
+    Numbers refer to the original one-based pipeline row positions. Inspect
+    all opt-outs before filtering, including historical closed rows.
+    """
+    blocked = [row for row in rows if row.get("status") == "do_not_contact"]
+    dnc = (
+        {row["key"] for row in blocked if row.get("key")},
+        {slugify(row.get("company", "")) for row in blocked} - {""},
+    )
+    selected = []
+    for number, row in enumerate(rows, 1):
+        status = row.get("status", "")
+        if status == "do_not_contact" or is_dnc(row.get("key", ""), row.get("company", ""), dnc):
+            continue
+        if open_only and status in FINAL_STATUSES:
+            continue
+        selected.append((number, row))
+    return selected, len(rows) - len(selected)
+
+
 def audit() -> int:
     try:
         _, leads = load_seen()
