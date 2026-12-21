@@ -8,7 +8,7 @@
 
 **Language scope:** write each category in every language of the Languages table in `02-ideal-customer-profile.md`. Translate keywords naturally rather than word for word.
 
-Each category includes French variants for profiles that list French. Select the blocks for the profile's languages. Keep placeholder names in Latin letters when running `/setup`; use the target market's vocabulary for the values it fills in. Brand names, domains and search operators stay unchanged.
+Each category includes French and Arabic (Modern Standard Arabic) variants for profiles that list those languages. Select the blocks for the profile's languages. Keep placeholder names in Latin letters when running `/setup`; use the target market's vocabulary for the values it fills in. Brand names, domains and search operators stay unchanged.
 
 **Plain terms** blocks are what source CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:`, no location (the CLI's location flag carries it). **WebSearch-only** blocks use Google syntax (`site:`, quotes, `OR`) and are never passed to a CLI.
 
@@ -58,6 +58,24 @@ site:[COUNTRY_TLD] "[TARGET_INDUSTRY]" "contact" [CITY]
 site:linkedin.com/company "[TARGET_INDUSTRY]" [COUNTRY]
 ```
 
+#### Plain terms (source CLIs, Arabic)
+
+```
+شركات [TARGET_INDUSTRY]
+[TARGET_INDUSTRY] [SIZE_TERM]
+مصانع [TARGET_INDUSTRY]
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+"شركات [TARGET_INDUSTRY]" [CITY] [COUNTRY]
+"[TARGET_INDUSTRY]" "[SIZE_TERM]" [COUNTRY] -دليل
+"[TARGET_INDUSTRY]" "من نحن" "موظف" [CITY]
+site:[COUNTRY_TLD] "[TARGET_INDUSTRY]" "اتصل بنا" [CITY]
+site:linkedin.com/company "[TARGET_INDUSTRY]" [COUNTRY]
+```
+
 ## Priority 2: Hiring signals
 
 An open role for `[PAIN_ROLE]` means the company feels the pain the offer solves and is investing in it now. Search open roles at target companies, but the lead is the company, not the listing.
@@ -104,6 +122,25 @@ site:indeed.com "[PAIN_ROLE]" [CITY]
 inurl:carrieres "[PAIN_ROLE]" [TARGET_INDUSTRY]
 ```
 
+#### Plain terms (source CLIs, Arabic)
+
+```
+مطلوب [PAIN_ROLE]
+[PAIN_ROLE] [TARGET_INDUSTRY]
+مدير [PAIN_ROLE]
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+"مطلوب" "[PAIN_ROLE]" [TARGET_INDUSTRY] [CITY]
+"انضم إلى فريقنا" "[PAIN_ROLE]" [COUNTRY]
+inurl:careers "[PAIN_ROLE]" [TARGET_INDUSTRY]
+site:linkedin.com/jobs "[PAIN_ROLE]" [COUNTRY]
+site:indeed.com "[PAIN_ROLE]" [CITY]
+inurl:jobs "[PAIN_ROLE]" [TARGET_INDUSTRY]
+```
+
 ## Priority 3: Funding and expansion news
 
 Fresh money or growth makes budget and urgency likely. Use sources from the last 90 days.
@@ -142,6 +179,23 @@ site:[LOCAL_BUSINESS_NEWS_SITE] "[TARGET_INDUSTRY]" ("expansion" OR "investissem
 "[TARGET_INDUSTRY]" "annonce" ("nouveau produit" OR "nouveau site") [CITY]
 ```
 
+#### Plain terms (source CLIs, Arabic)
+
+```
+[TARGET_INDUSTRY] جولة تمويل
+[TARGET_INDUSTRY] افتتاح مكتب جديد
+[TARGET_INDUSTRY] توسع
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+"[TARGET_INDUSTRY]" "جولة تمويل" OR "تمويل جديد" OR "جولة تمويل أولى" [COUNTRY] 2026
+"[TARGET_INDUSTRY]" "افتتاح فرع جديد" OR "التوسع في" OR "إطلاق العمليات في" [COUNTRY]
+site:[LOCAL_BUSINESS_NEWS_SITE] "[TARGET_INDUSTRY]" "توسع" OR "استثمار"
+"[TARGET_INDUSTRY]" "تعلن" "منتج جديد" OR "منشأة جديدة" [CITY]
+```
+
 ## Priority 4: Tech-stack signals
 
 Companies using (or struggling with) `[TECH]` that the offer integrates with, replaces or depends on.
@@ -178,6 +232,23 @@ partenaire [TECH]
 "développé avec [TECH]" [TARGET_INDUSTRY]
 site:[TECH_VENDOR_SITE] ("client" OR "étude de cas") [TARGET_INDUSTRY] [COUNTRY]
 "[TECH]" "nous utilisons" [TARGET_INDUSTRY] recrutement
+```
+
+#### Plain terms (source CLIs, Arabic)
+
+```
+[TECH] [TARGET_INDUSTRY]
+الانتقال إلى [TECH]
+شريك [TECH]
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+"مدعوم بتقنية [TECH]" [TARGET_INDUSTRY] [COUNTRY]
+"بني باستخدام [TECH]" [TARGET_INDUSTRY]
+site:[TECH_VENDOR_SITE] "عميل" OR "دراسة حالة" [TARGET_INDUSTRY] [COUNTRY]
+"[TECH]" "نستخدم" [TARGET_INDUSTRY] وظائف
 ```
 
 ## Priority 5: Directories, marketplaces, associations
@@ -220,6 +291,24 @@ classement entreprises "[TARGET_INDUSTRY]" [CITY] 2026
 (site:clutch.co OR site:g2.com) "[TARGET_INDUSTRY]" [COUNTRY]
 ```
 
+#### Plain terms (source CLIs, Arabic)
+
+```
+[TARGET_INDUSTRY] أعضاء الجمعية
+دليل شركات [TARGET_INDUSTRY]
+قائمة موردي [TARGET_INDUSTRY]
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+site:[ASSOCIATION_SITE] "الأعضاء" [CITY]
+site:[DIRECTORY_SITE] "[TARGET_INDUSTRY]" [COUNTRY]
+"جمعية [TARGET_INDUSTRY]" "قائمة الأعضاء" [COUNTRY]
+"أفضل شركات [TARGET_INDUSTRY] في [CITY]" 2026
+site:clutch.co OR site:g2.com "[TARGET_INDUSTRY]" [COUNTRY]
+```
+
 ## Priority 6: Events and exhibitor lists
 
 Exhibitors and sponsors have budget, are in market, and publish their names on purpose.
@@ -256,6 +345,23 @@ Exhibitors and sponsors have budget, are in market, and publish their names on p
 "[EVENT_NAME]" ("sponsors" OR "partenaires")
 "conférence [TARGET_INDUSTRY]" 2026 "intervenants" [COUNTRY]
 "salon [TARGET_INDUSTRY]" "liste des exposants" [CITY]
+```
+
+#### Plain terms (source CLIs, Arabic)
+
+```
+[EVENT_NAME] العارضون
+رعاة مؤتمر [TARGET_INDUSTRY]
+معرض [TARGET_INDUSTRY]
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+"[EVENT_NAME]" "العارضون" 2026
+"[EVENT_NAME]" "الرعاة" OR "الشركاء"
+"مؤتمر [TARGET_INDUSTRY]" 2026 "المتحدثون" [COUNTRY]
+"معرض [TARGET_INDUSTRY]" "قائمة العارضين" [CITY]
 ```
 
 ## Priority 7: Competitor customer lists (public case studies)
@@ -296,6 +402,24 @@ site:[COMPETITOR_SITE] ("ils nous font confiance" OR "nos clients")
 "alternative à [COMPETITOR]" [TARGET_INDUSTRY]
 "remplacé [COMPETITOR]" [TARGET_INDUSTRY]
 "comparatif [COMPETITOR]" [TARGET_INDUSTRY] [COUNTRY]
+```
+
+#### Plain terms (source CLIs, Arabic)
+
+```
+عملاء [COMPETITOR]
+[COMPETITOR] دراسة حالة
+بديل [COMPETITOR]
+```
+
+#### WebSearch-only (`site:` fallback, Arabic)
+
+```
+site:[COMPETITOR_SITE] "دراسة حالة" OR "قصص نجاح" [TARGET_INDUSTRY]
+site:[COMPETITOR_SITE] "يثقون بنا" OR "عملاؤنا"
+"بديل [COMPETITOR]" [TARGET_INDUSTRY]
+"انتقلنا من [COMPETITOR]" [TARGET_INDUSTRY]
+"مقارنة [COMPETITOR]" [TARGET_INDUSTRY] [COUNTRY]
 ```
 
 ## Query hygiene
