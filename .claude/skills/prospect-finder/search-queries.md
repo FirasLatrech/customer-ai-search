@@ -8,6 +8,8 @@
 
 **Language scope:** write each category in every language of the Languages table in `02-ideal-customer-profile.md`. Translate keywords naturally rather than word for word.
 
+Each category includes French variants for profiles that list French. Select the blocks for the profile's languages. Keep placeholder names in Latin letters when running `/setup`; use the target market's vocabulary for the values it fills in. Brand names, domains and search operators stay unchanged.
+
 **Plain terms** blocks are what source CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:`, no location (the CLI's location flag carries it). **WebSearch-only** blocks use Google syntax (`site:`, quotes, `OR`) and are never passed to a CLI.
 
 **Organize by buyer need, not product name.** Name queries after the problem the offer solves and the kinds of companies that have it.
@@ -38,6 +40,24 @@ site:[COUNTRY_TLD] "[TARGET_INDUSTRY]" "contact us" [CITY]
 site:linkedin.com/company "[TARGET_INDUSTRY]" [COUNTRY]
 ```
 
+#### Plain terms (source CLIs, French)
+
+```
+entreprises [TARGET_INDUSTRY]
+[TARGET_INDUSTRY] [SIZE_TERM]
+fabricants [TARGET_INDUSTRY]
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+"[TARGET_INDUSTRY]" entreprises [CITY] [COUNTRY]
+"[TARGET_INDUSTRY]" "[SIZE_TERM]" [COUNTRY] -annuaire
+"[TARGET_INDUSTRY]" "qui sommes-nous" "salariés" [CITY]
+site:[COUNTRY_TLD] "[TARGET_INDUSTRY]" "contact" [CITY]
+site:linkedin.com/company "[TARGET_INDUSTRY]" [COUNTRY]
+```
+
 ## Priority 2: Hiring signals
 
 An open role for `[PAIN_ROLE]` means the company feels the pain the offer solves and is investing in it now. Search open roles at target companies, but the lead is the company, not the listing.
@@ -65,6 +85,25 @@ Job boards are only a pointer here: take the employer name from the listing, the
 
 Rule: the signal is stored from the company's own careers page after a light fetch, with its date. A search snippet alone is a lead, not a signal.
 
+#### Plain terms (source CLIs, French)
+
+```
+recrutement [PAIN_ROLE]
+[PAIN_ROLE] [TARGET_INDUSTRY]
+offre d'emploi [PAIN_ROLE]
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+"recrute" "[PAIN_ROLE]" [TARGET_INDUSTRY] [CITY]
+"nous recrutons" "[PAIN_ROLE]" [COUNTRY]
+inurl:recrutement "[PAIN_ROLE]" [TARGET_INDUSTRY]
+site:linkedin.com/jobs "[PAIN_ROLE]" [COUNTRY]
+site:indeed.com "[PAIN_ROLE]" [CITY]
+inurl:carrieres "[PAIN_ROLE]" [TARGET_INDUSTRY]
+```
+
 ## Priority 3: Funding and expansion news
 
 Fresh money or growth makes budget and urgency likely. Use sources from the last 90 days.
@@ -86,6 +125,23 @@ site:[LOCAL_BUSINESS_NEWS_SITE] "[TARGET_INDUSTRY]" "expansion" OR "investment"
 "[TARGET_INDUSTRY]" "announces" "new product" OR "new facility" [CITY]
 ```
 
+#### Plain terms (source CLIs, French)
+
+```
+levée de fonds [TARGET_INDUSTRY]
+[TARGET_INDUSTRY] nouveau bureau
+[TARGET_INDUSTRY] développement international
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+"[TARGET_INDUSTRY]" ("levée de fonds" OR "financement" OR "série A") [COUNTRY] 2026
+"[TARGET_INDUSTRY]" ("ouvre" OR "s'implante" OR "se développe") [COUNTRY]
+site:[LOCAL_BUSINESS_NEWS_SITE] "[TARGET_INDUSTRY]" ("expansion" OR "investissement")
+"[TARGET_INDUSTRY]" "annonce" ("nouveau produit" OR "nouveau site") [CITY]
+```
+
 ## Priority 4: Tech-stack signals
 
 Companies using (or struggling with) `[TECH]` that the offer integrates with, replaces or depends on.
@@ -105,6 +161,23 @@ Companies using (or struggling with) `[TECH]` that the offer integrates with, re
 "built with [TECH]" [TARGET_INDUSTRY]
 site:[TECH_VENDOR_SITE] "customer" OR "case study" [TARGET_INDUSTRY] [COUNTRY]
 "[TECH]" "we use" [TARGET_INDUSTRY] careers
+```
+
+#### Plain terms (source CLIs, French)
+
+```
+[TECH] [TARGET_INDUSTRY]
+migration [TECH]
+partenaire [TECH]
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+"propulsé par [TECH]" [TARGET_INDUSTRY] [COUNTRY]
+"développé avec [TECH]" [TARGET_INDUSTRY]
+site:[TECH_VENDOR_SITE] ("client" OR "étude de cas") [TARGET_INDUSTRY] [COUNTRY]
+"[TECH]" "nous utilisons" [TARGET_INDUSTRY] recrutement
 ```
 
 ## Priority 5: Directories, marketplaces, associations
@@ -129,6 +202,24 @@ site:[DIRECTORY_SITE] "[TARGET_INDUSTRY]" [COUNTRY]
 site:clutch.co OR site:g2.com "[TARGET_INDUSTRY]" [COUNTRY]
 ```
 
+#### Plain terms (source CLIs, French)
+
+```
+[TARGET_INDUSTRY] membres association
+annuaire [TARGET_INDUSTRY]
+liste fournisseurs [TARGET_INDUSTRY]
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+site:[ASSOCIATION_SITE] ("membres" OR "adhérents") [CITY]
+site:[DIRECTORY_SITE] "[TARGET_INDUSTRY]" [COUNTRY]
+"association [TARGET_INDUSTRY]" ("membres" OR "adhérents") [COUNTRY]
+classement entreprises "[TARGET_INDUSTRY]" [CITY] 2026
+(site:clutch.co OR site:g2.com) "[TARGET_INDUSTRY]" [COUNTRY]
+```
+
 ## Priority 6: Events and exhibitor lists
 
 Exhibitors and sponsors have budget, are in market, and publish their names on purpose.
@@ -148,6 +239,23 @@ Exhibitors and sponsors have budget, are in market, and publish their names on p
 "[EVENT_NAME]" "sponsors" OR "partners"
 "[TARGET_INDUSTRY] conference" 2026 "speakers" [COUNTRY]
 "[TARGET_INDUSTRY] trade fair" "exhibitor list" [CITY]
+```
+
+#### Plain terms (source CLIs, French)
+
+```
+[EVENT_NAME] exposants
+[TARGET_INDUSTRY] sponsors conférence
+[TARGET_INDUSTRY] salon professionnel
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+"[EVENT_NAME]" "exposants" 2026
+"[EVENT_NAME]" ("sponsors" OR "partenaires")
+"conférence [TARGET_INDUSTRY]" 2026 "intervenants" [COUNTRY]
+"salon [TARGET_INDUSTRY]" "liste des exposants" [CITY]
 ```
 
 ## Priority 7: Competitor customer lists (public case studies)
@@ -170,6 +278,24 @@ site:[COMPETITOR_SITE] "trusted by" OR "our customers"
 "[COMPETITOR] alternative" [TARGET_INDUSTRY]
 "switched from [COMPETITOR]" [TARGET_INDUSTRY]
 "[COMPETITOR] vs" [TARGET_INDUSTRY] [COUNTRY]
+```
+
+#### Plain terms (source CLIs, French)
+
+```
+[COMPETITOR] clients
+[COMPETITOR] étude de cas
+alternative [COMPETITOR]
+```
+
+#### WebSearch-only (`site:` fallback, French)
+
+```
+site:[COMPETITOR_SITE] ("étude de cas" OR "témoignage client") [TARGET_INDUSTRY]
+site:[COMPETITOR_SITE] ("ils nous font confiance" OR "nos clients")
+"alternative à [COMPETITOR]" [TARGET_INDUSTRY]
+"remplacé [COMPETITOR]" [TARGET_INDUSTRY]
+"comparatif [COMPETITOR]" [TARGET_INDUSTRY] [COUNTRY]
 ```
 
 ## Query hygiene
